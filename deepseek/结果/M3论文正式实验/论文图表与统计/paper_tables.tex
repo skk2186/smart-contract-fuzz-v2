@@ -1,0 +1,51 @@
+% Auto-generated CCF-C Paper Tables (booktabs format)
+\begin{table}[t]
+\centering
+\caption{RQ1 \& RQ3: Counterexample Detection and Ablation Across 48 Benchmark Targets (Echidna 2.3.2, 3 Paired Seeds, 50,000 txs / 60s).}
+\label{tab:rq1_rq3_main}
+\begin{tabular}{lcccccc}
+\toprule
+Method & Any-Seed (/48) & All-3-Seeds (/48) & Runs (/144) & Anvil/SO CE & Med. Gen (s) & Avg Cost (\$) \\
+\midrule
+Native Echidna & 24/48 (50.0\%) & 15/48 (31.2\%) & 56/144 & 0/0 & 0.00 & 0.0000 \\
+One-Shot LLM & 28/48 (58.3\%) & 22/48 (45.8\%) & 74/144 & 16/16 & 5.13 & 0.0015 \\
+Stage1-Only (w/o S2) & 36/48 (75.0\%) & 31/48 (64.6\%) & 99/144 & 28/28 & 20.29 & 0.0088 \\
+\textbf{Hybrid (Ours Full)} & 38/48 (79.2\%) & 33/48 (68.8\%) & 105/144 & 32/32 & 25.97 & 0.0094 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{RQ4: Cross-Engine Generalization on Echidna 2.3.2 and Medusa 1.5.1 Reusing Frozen Hybrid Seeds (Zero Extra LLM Cost).}
+\label{tab:rq4_dual_engine}
+\begin{tabular}{llccc}
+\toprule
+Engine & Benchmark Subset & Native & + Hybrid Seeds & Gain \\
+\midrule
+Echidna 2.3.2 (Any) & All 48 ($A_1+A_2$) & 24/48 (50.0\%) & \textbf{38/48 (79.2\%)} & +29.2 pp \\
+Echidna 2.3.2 (All-3) & All 48 ($A_1+A_2$) & 15/48 (31.2\%) & \textbf{33/48 (68.8\%)} & +37.5 pp \\
+Medusa 1.5.1 & All 48 ($A_1+A_2$) & 29/48 (60.4\%) & \textbf{37/48 (77.1\%)} & +16.7 pp \\
+Medusa 1.5.1 & $A_1$ Public/Mainnet (42) & 29/42 (69.0\%) & \textbf{34/42 (81.0\%)} & +11.9 pp \\
+Medusa 1.5.1 & $A_2$ DeFi Stateful (6) & 0/6 (0.0\%) & \textbf{3/6 (50.0\%)} & +50.0 pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{RQ2: Seed Validity and Cold-Start Coverage Across 52 Native Properties of 6 Real-World Multi-Contract Protocols.}
+\label{tab:rq2_real_protocols}
+\begin{tabular}{lcccccc}
+\toprule
+Protocol & Props & 1-Shot Valid & Hybrid Valid & 1-Shot SO LCOV & Hybrid SO LCOV & Hybrid SO Instr \\
+\midrule
+BeeStorage & 4 & 1/4 & \textbf{3/4} & 3.8\% & \textbf{17.0\%} & 12232 \\
+Hokusai & 5 & 3/5 & \textbf{5/5} & 15.9\% & \textbf{34.1\%} & 6919 \\
+Immutable & 22 & 17/22 & \textbf{20/22} & 10.5\% & \textbf{14.3\%} & 1910 \\
+Kink & 3 & 2/3 & \textbf{3/3} & 26.3\% & \textbf{40.0\%} & 7553 \\
+OpenNFTs & 2 & 1/2 & \textbf{2/2} & 5.8\% & \textbf{32.7\%} & 2005 \\
+Request & 16 & 11/16 & \textbf{12/16} & 28.3\% & \textbf{43.2\%} & 10634 \\
+\bottomrule
+\end{tabular}
+\end{table}
