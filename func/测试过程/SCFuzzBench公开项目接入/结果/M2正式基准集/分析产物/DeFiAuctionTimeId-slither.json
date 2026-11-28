@@ -19,27 +19,27 @@
   "contracts_discovered": [
     {
       "name": "DeFiAuctionTimeIdHarness",
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#13-92"
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#13-95"
     }
   ],
   "contracts_analyzed": [
     {
       "name": "DeFiAuctionTimeIdHarness",
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#13-92"
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#13-95"
     }
   ],
   "properties": [
     {
       "property": "DeFiAuctionTimeIdHarness.echidna_auction_accounting_conserved()",
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#89-91",
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#92-94",
       "property_kind": "boolean_property",
       "property_parameters": [],
       "assertion_sites": [],
-      "property_id": "b3e885afcffb5bee06b1",
+      "property_id": "49847042f69bd9dea76f",
       "analysis_contract": "DeFiAuctionTimeIdHarness",
-      "analysis_contract_source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#13-92",
+      "analysis_contract_source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#13-95",
       "read_states": [
-        "DeFiAuctionTimeIdHarness.totalDeposited",
+        "DeFiAuctionTimeIdHarness.totalAuthorizedPayout",
         "DeFiAuctionTimeIdHarness.totalPaidOut"
       ],
       "property_write_states": [],
@@ -49,13 +49,13 @@
         {
           "function": "DeFiAuctionTimeIdHarness.echidna_auction_accounting_conserved()",
           "states": [
-            "DeFiAuctionTimeIdHarness.totalDeposited",
+            "DeFiAuctionTimeIdHarness.totalAuthorizedPayout",
             "DeFiAuctionTimeIdHarness.totalPaidOut"
           ],
-          "expression": "totalPaidOut <= totalDeposited",
+          "expression": "totalPaidOut <= totalAuthorizedPayout",
           "index_accesses": [],
           "source_index_accesses": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#90"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#93"
         }
       ],
       "candidate_actions": [
@@ -68,10 +68,10 @@
             "msg.value"
           ],
           "matched_states": [
-            "DeFiAuctionTimeIdHarness.totalDeposited"
+            "DeFiAuctionTimeIdHarness.totalAuthorizedPayout"
           ],
           "effect_ids": [
-            "d22d65e9633bf628"
+            "f2a62417ec5f999e"
           ],
           "analysis_status": "candidate_only"
         },
@@ -82,10 +82,12 @@
             "block.timestamp"
           ],
           "matched_states": [
+            "DeFiAuctionTimeIdHarness.totalAuthorizedPayout",
             "DeFiAuctionTimeIdHarness.totalPaidOut"
           ],
           "effect_ids": [
-            "38433e7a194c5f02"
+            "1967e4215a64c447",
+            "d600144061cd7cfe"
           ],
           "analysis_status": "candidate_only"
         },
@@ -99,7 +101,7 @@
             "DeFiAuctionTimeIdHarness.totalPaidOut"
           ],
           "effect_ids": [
-            "f06667991e9552ab"
+            "bd76689cb29cac8f"
           ],
           "analysis_status": "candidate_only"
         }
@@ -118,8 +120,8 @@
             "calls": [
               {
                 "caller": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-                "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_31, function:call, arguments:[''] value:REF_26 ",
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#73",
+                "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_31, function:call, arguments:[''] value:REF_28 ",
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#76",
                 "external_route": [],
                 "reason": "低层调用的目标状态写入无法由 Slither 静态解析"
               }
@@ -132,7 +134,7 @@
               {
                 "caller": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
                 "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_36, function:call, arguments:[''] value:amount ",
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#83",
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#86",
                 "external_route": [],
                 "reason": "低层调用的目标状态写入无法由 Slither 静态解析"
               }
@@ -144,13 +146,14 @@
         "matching_rule": "仅相同的根合约状态槽接收者路径属于已确认静态路径；状态定义重叠只列可能实例别名，不证明运行时对象相同。"
       },
       "evidence_ids": [
-        "38433e7a194c5f02",
-        "59a8693ee2da56a9",
-        "5b93e1be42c82bc8",
-        "9e8973666ba9c0e9",
-        "d22d65e9633bf628",
-        "f06667991e9552ab",
-        "ff0bba1e9fbb7386"
+        "1967e4215a64c447",
+        "3e62172debc2388e",
+        "8b038a438822db17",
+        "a5001f59555abdc5",
+        "a59abe011b090ca1",
+        "bd76689cb29cac8f",
+        "d600144061cd7cfe",
+        "f2a62417ec5f999e"
       ],
       "evidence_summary": {
         "candidate_links": 3,
@@ -174,20 +177,20 @@
             {
               "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
               "effect_ids": [
-                "5b93e1be42c82bc8",
-                "ff0bba1e9fbb7386"
+                "a5001f59555abdc5",
+                "a59abe011b090ca1"
               ]
             },
             {
               "function": "DeFiAuctionTimeIdHarness.createAuction(uint256,bytes32)",
               "effect_ids": [
-                "59a8693ee2da56a9"
+                "8b038a438822db17"
               ]
             },
             {
               "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
               "effect_ids": [
-                "9e8973666ba9c0e9"
+                "3e62172debc2388e"
               ]
             }
           ],
@@ -201,13 +204,13 @@
     }
   ],
   "effect_catalog": {
-    "38433e7a194c5f02": {
-      "state": "DeFiAuctionTimeIdHarness.totalPaidOut",
+    "1967e4215a64c447": {
+      "state": "DeFiAuctionTimeIdHarness.totalAuthorizedPayout",
       "writer": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-      "expression": "totalPaidOut += a.highestBid",
+      "expression": "totalAuthorizedPayout += a.highestBid",
       "index_accesses": [],
       "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#72",
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#74",
       "call_path": [
         {
           "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
@@ -243,7 +246,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#64"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
         },
         {
           "kind": "require_or_assert",
@@ -273,7 +276,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#65"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
         },
         {
           "kind": "require_or_assert",
@@ -302,7 +305,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#68"
         },
         {
           "kind": "require_or_assert",
@@ -331,7 +334,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#69"
         }
       ],
       "cfg_guard_alternatives": [
@@ -366,7 +369,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#64"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
               },
               {
                 "kind": "require_or_assert",
@@ -396,7 +399,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#65"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
               },
               {
                 "kind": "require_or_assert",
@@ -425,7 +428,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#68"
               },
               {
                 "kind": "require_or_assert",
@@ -454,7 +457,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#69"
               }
             ]
           ],
@@ -464,14 +467,284 @@
       "external_calls_in_reachable_functions": [
         {
           "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_31, function:call, arguments:[''] value:REF_26 ",
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#73"
+          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_31, function:call, arguments:[''] value:REF_28 ",
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#76"
         }
       ],
       "expression_call_constraints": [],
-      "id": "38433e7a194c5f02"
+      "id": "1967e4215a64c447"
     },
-    "59a8693ee2da56a9": {
+    "3e62172debc2388e": {
+      "state": "DeFiAuctionTimeIdHarness.auctions",
+      "writer": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+      "expression": "a.settled = true",
+      "index_accesses": [],
+      "source_index_accesses": [],
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#71",
+      "call_path": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "bindings": {},
+          "call_source": null
+        }
+      ],
+      "guards": [
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "expression": "require(bool,string)(block.timestamp >= a.endTime,AUCTION_NOT_ENDED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions",
+            "block.timestamp"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "expression": "require(bool,string)(! a.settled,ALREADY_SETTLED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#68"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "expression": "require(bool,string)(a.highestBidder != address(0),NO_BIDS)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#69"
+        }
+      ],
+      "cfg_guard_alternatives": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "paths": [
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+                "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+                "expression": "require(bool,string)(block.timestamp >= a.endTime,AUCTION_NOT_ENDED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions",
+                  "block.timestamp"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+                "expression": "require(bool,string)(! a.settled,ALREADY_SETTLED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#68"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+                "expression": "require(bool,string)(a.highestBidder != address(0),NO_BIDS)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#69"
+              }
+            ]
+          ],
+          "truncated": false
+        }
+      ],
+      "external_calls_in_reachable_functions": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_31, function:call, arguments:[''] value:REF_28 ",
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#76"
+        }
+      ],
+      "expression_call_constraints": [],
+      "id": "3e62172debc2388e"
+    },
+    "8b038a438822db17": {
       "state": "DeFiAuctionTimeIdHarness.auctions",
       "writer": "DeFiAuctionTimeIdHarness.createAuction(uint256,bytes32)",
       "expression": "auctions[auctionId] = Auction({seller:msg.sender,endTime:block.timestamp + duration,highestBidder:address(0),highestBid:0,settled:false})",
@@ -485,7 +758,7 @@
       "source_index_accesses": [
         "auctions[auctionId]"
       ],
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#37-43",
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#38-44",
       "call_path": [
         {
           "function": "DeFiAuctionTimeIdHarness.createAuction(uint256,bytes32)",
@@ -513,7 +786,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#34"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#35"
         }
       ],
       "cfg_guard_alternatives": [
@@ -540,7 +813,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#34"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#35"
               }
             ]
           ],
@@ -549,639 +822,12 @@
       ],
       "external_calls_in_reachable_functions": [],
       "expression_call_constraints": [],
-      "id": "59a8693ee2da56a9"
+      "id": "8b038a438822db17"
     },
-    "5b93e1be42c82bc8": {
+    "a5001f59555abdc5": {
       "state": "DeFiAuctionTimeIdHarness.auctions",
       "writer": "DeFiAuctionTimeIdHarness.bid(bytes32)",
       "expression": "a.highestBidder = msg.sender",
-      "index_accesses": [],
-      "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#56",
-      "call_path": [
-        {
-          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-          "bindings": {},
-          "call_source": null
-        }
-      ],
-      "guards": [
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-          "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
-          "branch": null,
-          "state_reads": [
-            "DeFiAuctionTimeIdHarness.auctions"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiAuctionTimeIdHarness.auctions",
-              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-            }
-          ],
-          "variables_read": [
-            "a",
-            "auctions"
-          ],
-          "data_dependencies": {
-            "auctions": [
-              "auctions"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-          "expression": "require(bool,string)(block.timestamp < a.endTime,AUCTION_ENDED)",
-          "branch": null,
-          "state_reads": [
-            "DeFiAuctionTimeIdHarness.auctions"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiAuctionTimeIdHarness.auctions",
-              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-            }
-          ],
-          "variables_read": [
-            "a",
-            "auctions",
-            "block.timestamp"
-          ],
-          "data_dependencies": {
-            "auctions": [
-              "auctions"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-          "expression": "require(bool,string)(msg.value >= 1000000000000000000 && msg.value > a.highestBid,BID_TOO_LOW)",
-          "branch": null,
-          "state_reads": [
-            "DeFiAuctionTimeIdHarness.auctions"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiAuctionTimeIdHarness.auctions",
-              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-            }
-          ],
-          "variables_read": [
-            "a",
-            "auctions",
-            "msg.value"
-          ],
-          "data_dependencies": {
-            "auctions": [
-              "auctions"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
-        }
-      ],
-      "cfg_guard_alternatives": [
-        {
-          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-          "paths": [
-            [
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-                "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
-              },
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-                "expression": "require(bool,string)(block.timestamp < a.endTime,AUCTION_ENDED)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions",
-                  "block.timestamp"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
-              },
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-                "expression": "require(bool,string)(msg.value >= 1000000000000000000 && msg.value > a.highestBid,BID_TOO_LOW)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions",
-                  "msg.value"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
-              },
-              {
-                "kind": "control_branch",
-                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-                "expression": "a.highestBidder != address(0)",
-                "branch": "true",
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#53"
-              }
-            ],
-            [
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-                "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
-              },
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-                "expression": "require(bool,string)(block.timestamp < a.endTime,AUCTION_ENDED)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions",
-                  "block.timestamp"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
-              },
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-                "expression": "require(bool,string)(msg.value >= 1000000000000000000 && msg.value > a.highestBid,BID_TOO_LOW)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions",
-                  "msg.value"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
-              },
-              {
-                "kind": "control_branch",
-                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-                "expression": "a.highestBidder != address(0)",
-                "branch": "false",
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#53"
-              }
-            ]
-          ],
-          "truncated": false
-        }
-      ],
-      "external_calls_in_reachable_functions": [],
-      "expression_call_constraints": [],
-      "id": "5b93e1be42c82bc8"
-    },
-    "9e8973666ba9c0e9": {
-      "state": "DeFiAuctionTimeIdHarness.auctions",
-      "writer": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-      "expression": "a.settled = true",
-      "index_accesses": [],
-      "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#69",
-      "call_path": [
-        {
-          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-          "bindings": {},
-          "call_source": null
-        }
-      ],
-      "guards": [
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-          "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
-          "branch": null,
-          "state_reads": [
-            "DeFiAuctionTimeIdHarness.auctions"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiAuctionTimeIdHarness.auctions",
-              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-            }
-          ],
-          "variables_read": [
-            "a",
-            "auctions"
-          ],
-          "data_dependencies": {
-            "auctions": [
-              "auctions"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#64"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-          "expression": "require(bool,string)(block.timestamp >= a.endTime,AUCTION_NOT_ENDED)",
-          "branch": null,
-          "state_reads": [
-            "DeFiAuctionTimeIdHarness.auctions"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiAuctionTimeIdHarness.auctions",
-              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-            }
-          ],
-          "variables_read": [
-            "a",
-            "auctions",
-            "block.timestamp"
-          ],
-          "data_dependencies": {
-            "auctions": [
-              "auctions"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#65"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-          "expression": "require(bool,string)(! a.settled,ALREADY_SETTLED)",
-          "branch": null,
-          "state_reads": [
-            "DeFiAuctionTimeIdHarness.auctions"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiAuctionTimeIdHarness.auctions",
-              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-            }
-          ],
-          "variables_read": [
-            "a",
-            "auctions"
-          ],
-          "data_dependencies": {
-            "auctions": [
-              "auctions"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-          "expression": "require(bool,string)(a.highestBidder != address(0),NO_BIDS)",
-          "branch": null,
-          "state_reads": [
-            "DeFiAuctionTimeIdHarness.auctions"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiAuctionTimeIdHarness.auctions",
-              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-            }
-          ],
-          "variables_read": [
-            "a",
-            "auctions"
-          ],
-          "data_dependencies": {
-            "auctions": [
-              "auctions"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
-        }
-      ],
-      "cfg_guard_alternatives": [
-        {
-          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-          "paths": [
-            [
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-                "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#64"
-              },
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-                "expression": "require(bool,string)(block.timestamp >= a.endTime,AUCTION_NOT_ENDED)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions",
-                  "block.timestamp"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#65"
-              },
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-                "expression": "require(bool,string)(! a.settled,ALREADY_SETTLED)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
-              },
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-                "expression": "require(bool,string)(a.highestBidder != address(0),NO_BIDS)",
-                "branch": null,
-                "state_reads": [
-                  "DeFiAuctionTimeIdHarness.auctions"
-                ],
-                "state_read_definitions": [
-                  {
-                    "state": "DeFiAuctionTimeIdHarness.auctions",
-                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
-                  }
-                ],
-                "variables_read": [
-                  "a",
-                  "auctions"
-                ],
-                "data_dependencies": {
-                  "auctions": [
-                    "auctions"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
-              }
-            ]
-          ],
-          "truncated": false
-        }
-      ],
-      "external_calls_in_reachable_functions": [
-        {
-          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
-          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_31, function:call, arguments:[''] value:REF_26 ",
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#73"
-        }
-      ],
-      "expression_call_constraints": [],
-      "id": "9e8973666ba9c0e9"
-    },
-    "d22d65e9633bf628": {
-      "state": "DeFiAuctionTimeIdHarness.totalDeposited",
-      "writer": "DeFiAuctionTimeIdHarness.bid(bytes32)",
-      "expression": "totalDeposited += msg.value",
       "index_accesses": [],
       "source_index_accesses": [],
       "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#58",
@@ -1220,7 +866,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
         },
         {
           "kind": "require_or_assert",
@@ -1250,7 +896,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
         },
         {
           "kind": "require_or_assert",
@@ -1280,7 +926,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#52"
         }
       ],
       "cfg_guard_alternatives": [
@@ -1315,7 +961,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
               },
               {
                 "kind": "require_or_assert",
@@ -1345,7 +991,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
               },
               {
                 "kind": "require_or_assert",
@@ -1375,7 +1021,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#52"
               },
               {
                 "kind": "control_branch",
@@ -1404,7 +1050,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#53"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#54"
               }
             ],
             [
@@ -1435,7 +1081,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
               },
               {
                 "kind": "require_or_assert",
@@ -1465,7 +1111,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
               },
               {
                 "kind": "require_or_assert",
@@ -1495,7 +1141,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#52"
               },
               {
                 "kind": "control_branch",
@@ -1524,7 +1170,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#53"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#54"
               }
             ]
           ],
@@ -1533,85 +1179,15 @@
       ],
       "external_calls_in_reachable_functions": [],
       "expression_call_constraints": [],
-      "id": "d22d65e9633bf628"
+      "id": "a5001f59555abdc5"
     },
-    "f06667991e9552ab": {
-      "state": "DeFiAuctionTimeIdHarness.totalPaidOut",
-      "writer": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
-      "expression": "totalPaidOut += amount",
-      "index_accesses": [],
-      "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#82",
-      "call_path": [
-        {
-          "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
-          "bindings": {},
-          "call_source": null
-        }
-      ],
-      "guards": [
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
-          "expression": "require(bool,string)(amount > 0,NOTHING_TO_WITHDRAW)",
-          "branch": null,
-          "state_reads": [],
-          "state_read_definitions": [],
-          "variables_read": [
-            "amount"
-          ],
-          "data_dependencies": {},
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#80"
-        }
-      ],
-      "cfg_guard_alternatives": [
-        {
-          "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
-          "paths": [
-            [
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
-                "expression": "require(bool,string)(amount > 0,NOTHING_TO_WITHDRAW)",
-                "branch": null,
-                "state_reads": [],
-                "state_read_definitions": [],
-                "variables_read": [
-                  "amount"
-                ],
-                "data_dependencies": {},
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#80"
-              }
-            ]
-          ],
-          "truncated": false
-        }
-      ],
-      "external_calls_in_reachable_functions": [
-        {
-          "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
-          "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_36, function:call, arguments:[''] value:amount ",
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#83"
-        }
-      ],
-      "expression_call_constraints": [],
-      "id": "f06667991e9552ab"
-    },
-    "ff0bba1e9fbb7386": {
+    "a59abe011b090ca1": {
       "state": "DeFiAuctionTimeIdHarness.auctions",
       "writer": "DeFiAuctionTimeIdHarness.bid(bytes32)",
       "expression": "a.highestBid = msg.value",
       "index_accesses": [],
       "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#57",
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#59",
       "call_path": [
         {
           "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
@@ -1647,7 +1223,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
         },
         {
           "kind": "require_or_assert",
@@ -1677,7 +1253,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
         },
         {
           "kind": "require_or_assert",
@@ -1707,7 +1283,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#52"
         }
       ],
       "cfg_guard_alternatives": [
@@ -1742,7 +1318,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
               },
               {
                 "kind": "require_or_assert",
@@ -1772,7 +1348,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
               },
               {
                 "kind": "require_or_assert",
@@ -1802,7 +1378,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#52"
               },
               {
                 "kind": "control_branch",
@@ -1831,7 +1407,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#53"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#54"
               }
             ],
             [
@@ -1862,7 +1438,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#49"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
               },
               {
                 "kind": "require_or_assert",
@@ -1892,7 +1468,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
               },
               {
                 "kind": "require_or_assert",
@@ -1922,7 +1498,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#52"
               },
               {
                 "kind": "control_branch",
@@ -1951,7 +1527,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#53"
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#54"
               }
             ]
           ],
@@ -1960,7 +1536,613 @@
       ],
       "external_calls_in_reachable_functions": [],
       "expression_call_constraints": [],
-      "id": "ff0bba1e9fbb7386"
+      "id": "a59abe011b090ca1"
+    },
+    "bd76689cb29cac8f": {
+      "state": "DeFiAuctionTimeIdHarness.totalPaidOut",
+      "writer": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
+      "expression": "totalPaidOut += amount",
+      "index_accesses": [],
+      "source_index_accesses": [],
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#85",
+      "call_path": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
+          "bindings": {},
+          "call_source": null
+        }
+      ],
+      "guards": [
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
+          "expression": "require(bool,string)(amount > 0,NOTHING_TO_WITHDRAW)",
+          "branch": null,
+          "state_reads": [],
+          "state_read_definitions": [],
+          "variables_read": [
+            "amount"
+          ],
+          "data_dependencies": {},
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#83"
+        }
+      ],
+      "cfg_guard_alternatives": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
+          "paths": [
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
+                "expression": "require(bool,string)(amount > 0,NOTHING_TO_WITHDRAW)",
+                "branch": null,
+                "state_reads": [],
+                "state_read_definitions": [],
+                "variables_read": [
+                  "amount"
+                ],
+                "data_dependencies": {},
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#83"
+              }
+            ]
+          ],
+          "truncated": false
+        }
+      ],
+      "external_calls_in_reachable_functions": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.withdrawOutbid(bytes32)",
+          "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_36, function:call, arguments:[''] value:amount ",
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#86"
+        }
+      ],
+      "expression_call_constraints": [],
+      "id": "bd76689cb29cac8f"
+    },
+    "d600144061cd7cfe": {
+      "state": "DeFiAuctionTimeIdHarness.totalPaidOut",
+      "writer": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+      "expression": "totalPaidOut += a.highestBid",
+      "index_accesses": [],
+      "source_index_accesses": [],
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#75",
+      "call_path": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "bindings": {},
+          "call_source": null
+        }
+      ],
+      "guards": [
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "expression": "require(bool,string)(block.timestamp >= a.endTime,AUCTION_NOT_ENDED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions",
+            "block.timestamp"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "expression": "require(bool,string)(! a.settled,ALREADY_SETTLED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#68"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "expression": "require(bool,string)(a.highestBidder != address(0),NO_BIDS)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#69"
+        }
+      ],
+      "cfg_guard_alternatives": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "paths": [
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+                "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#66"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+                "expression": "require(bool,string)(block.timestamp >= a.endTime,AUCTION_NOT_ENDED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions",
+                  "block.timestamp"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#67"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+                "expression": "require(bool,string)(! a.settled,ALREADY_SETTLED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#68"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+                "expression": "require(bool,string)(a.highestBidder != address(0),NO_BIDS)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#69"
+              }
+            ]
+          ],
+          "truncated": false
+        }
+      ],
+      "external_calls_in_reachable_functions": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.settle(bytes32)",
+          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_31, function:call, arguments:[''] value:REF_28 ",
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#76"
+        }
+      ],
+      "expression_call_constraints": [],
+      "id": "d600144061cd7cfe"
+    },
+    "f2a62417ec5f999e": {
+      "state": "DeFiAuctionTimeIdHarness.totalAuthorizedPayout",
+      "writer": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+      "expression": "totalAuthorizedPayout += a.highestBid",
+      "index_accesses": [],
+      "source_index_accesses": [],
+      "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#56",
+      "call_path": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+          "bindings": {},
+          "call_source": null
+        }
+      ],
+      "guards": [
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+          "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+          "expression": "require(bool,string)(block.timestamp < a.endTime,AUCTION_ENDED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions",
+            "block.timestamp"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+          "expression": "require(bool,string)(msg.value >= 1000000000000000000 && msg.value > a.highestBid,BID_TOO_LOW)",
+          "branch": null,
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions",
+            "msg.value"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#52"
+        },
+        {
+          "kind": "control_branch",
+          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+          "expression": "a.highestBidder != address(0)",
+          "branch": "true",
+          "state_reads": [
+            "DeFiAuctionTimeIdHarness.auctions"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiAuctionTimeIdHarness.auctions",
+              "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+            }
+          ],
+          "variables_read": [
+            "a",
+            "auctions"
+          ],
+          "data_dependencies": {
+            "auctions": [
+              "auctions"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#54"
+        }
+      ],
+      "cfg_guard_alternatives": [
+        {
+          "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+          "paths": [
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+                "expression": "require(bool,string)(a.endTime > 0,AUCTION_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#50"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+                "expression": "require(bool,string)(block.timestamp < a.endTime,AUCTION_ENDED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions",
+                  "block.timestamp"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#51"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+                "expression": "require(bool,string)(msg.value >= 1000000000000000000 && msg.value > a.highestBid,BID_TOO_LOW)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions",
+                  "msg.value"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#52"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiAuctionTimeIdHarness.bid(bytes32)",
+                "expression": "a.highestBidder != address(0)",
+                "branch": "true",
+                "state_reads": [
+                  "DeFiAuctionTimeIdHarness.auctions"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiAuctionTimeIdHarness.auctions",
+                    "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#23"
+                  }
+                ],
+                "variables_read": [
+                  "a",
+                  "auctions"
+                ],
+                "data_dependencies": {
+                  "auctions": [
+                    "auctions"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiAuctionTimeId/DeFiAuctionTimeIdHarness.sol#54"
+              }
+            ]
+          ],
+          "truncated": false
+        }
+      ],
+      "external_calls_in_reachable_functions": [],
+      "expression_call_constraints": [],
+      "id": "f2a62417ec5f999e"
     }
   },
   "global_unknowns": [],

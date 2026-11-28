@@ -1218,6 +1218,8 @@ def replay_seed(project: str, candidate: dict[str, Any], transactions: list[dict
             violation = {"transaction_index": 0, "property": property_signature,
                          "initial_state": True}
         last_state = initial_state
+        prev_block_timestamp = int(deployment_block["timestamp"])
+        prev_block_number = int(deployment_block["number"])
         for index, tx in enumerate(transactions, start=1):
             action = actions.get(tx["function"], {})
             static_guards = slither_guard_evidence(action)
@@ -1265,6 +1267,13 @@ def replay_seed(project: str, candidate: dict[str, Any], transactions: list[dict
             try:
                 tx_hash = session.web3.eth.send_transaction(rpc_tx)
                 receipt = session.web3.eth.wait_for_transaction_receipt(tx_hash, timeout=60)
+                tx_block = session.web3.eth.get_block(receipt.blockNumber)
+                tx_block_ts = int(tx_block["timestamp"])
+                tx_block_num = int(tx_block["number"])
+                effective_tx["delay_seconds"] = max(0, tx_block_ts - prev_block_timestamp)
+                effective_tx["delay_blocks"] = max(0, tx_block_num - prev_block_number)
+                prev_block_timestamp = tx_block_ts
+                prev_block_number = tx_block_num
             except Exception as exc:
                 valid = False
                 records.append({"index": index, "function": signature, "sender": sender,

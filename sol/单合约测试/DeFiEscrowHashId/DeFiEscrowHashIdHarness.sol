@@ -19,6 +19,7 @@ contract DeFiEscrowHashIdHarness {
     uint256 public escrowNonce;
     mapping(bytes32 => Escrow) public escrows;
     uint256 public totalDeposited;
+    uint256 public totalClosedPrincipal;
     uint256 public totalPaidOut;
 
     event EscrowCreated(bytes32 indexed escrowId, address indexed depositor, address indexed beneficiary, uint256 amount);
@@ -59,6 +60,9 @@ contract DeFiEscrowHashIdHarness {
         require(e.approved, "NOT_APPROVED");
         require(!e.claimed, "ALREADY_CLAIMED");
 
+        if (!e.cancelled) {
+            totalClosedPrincipal += e.amount;
+        }
         e.claimed = true;
         totalPaidOut += e.amount;
         (bool ok, ) = payable(e.beneficiary).call{value: e.amount}("");
@@ -73,6 +77,9 @@ contract DeFiEscrowHashIdHarness {
         require(msg.sender == e.depositor, "NOT_DEPOSITOR");
         require(!e.cancelled, "ALREADY_CANCELLED");
 
+        if (!e.claimed) {
+            totalClosedPrincipal += e.amount;
+        }
         e.cancelled = true;
         totalPaidOut += e.amount;
         (bool ok, ) = payable(e.depositor).call{value: e.amount}("");
@@ -80,8 +87,8 @@ contract DeFiEscrowHashIdHarness {
         emit EscrowCancelled(escrowId, e.depositor, e.amount);
     }
 
-    /// @notice Accounting invariant: total ETH paid out across all escrows must never exceed total deposited.
+    /// @notice Accounting invariant: total ETH paid out must never exceed closed escrow principal (no double-payout draining other escrows).
     function echidna_escrow_solvency() public view returns (bool) {
-        return totalPaidOut <= totalDeposited;
+        return totalPaidOut <= totalClosedPrincipal;
     }
 }

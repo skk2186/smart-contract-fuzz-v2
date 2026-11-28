@@ -390,7 +390,7 @@ def _evaluate_candidate_with_repairs(
                 concrete = repaired_concrete
                 layer1_used += 1
                 continue
-        # Stage 1 Layer 2 (param/sender repair via Agent B)
+        # Stage 1 Layer 2 (param/sender repair via Agent B - fast mode to keep deep reasoning focused on Agent A)
         if layer2_b_used < agent_b_repairs:
             _, fb = _build_feasibility_feedback(replay, concrete, prop_context, init_state)
             b_attempts += 1
@@ -402,7 +402,7 @@ def _evaluate_candidate_with_repairs(
                     attempt=b_attempts,
                     environment=context.get("agent_environment"),
                     goal_mode=goal_mode,
-                    call_options=call_options,
+                    call_options=b_init_opts,
                 )
                 concrete = repaired_concrete
                 layer2_b_used += 1

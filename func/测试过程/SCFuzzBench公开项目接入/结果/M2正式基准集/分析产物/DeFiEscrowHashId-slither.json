@@ -19,27 +19,27 @@
   "contracts_discovered": [
     {
       "name": "DeFiEscrowHashIdHarness",
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#9-87"
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#9-94"
     }
   ],
   "contracts_analyzed": [
     {
       "name": "DeFiEscrowHashIdHarness",
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#9-87"
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#9-94"
     }
   ],
   "properties": [
     {
       "property": "DeFiEscrowHashIdHarness.echidna_escrow_solvency()",
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#84-86",
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#91-93",
       "property_kind": "boolean_property",
       "property_parameters": [],
       "assertion_sites": [],
-      "property_id": "734da344e11d93aaabc3",
+      "property_id": "0f79d4a16a874749231f",
       "analysis_contract": "DeFiEscrowHashIdHarness",
-      "analysis_contract_source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#9-87",
+      "analysis_contract_source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#9-94",
       "read_states": [
-        "DeFiEscrowHashIdHarness.totalDeposited",
+        "DeFiEscrowHashIdHarness.totalClosedPrincipal",
         "DeFiEscrowHashIdHarness.totalPaidOut"
       ],
       "property_write_states": [],
@@ -49,13 +49,13 @@
         {
           "function": "DeFiEscrowHashIdHarness.echidna_escrow_solvency()",
           "states": [
-            "DeFiEscrowHashIdHarness.totalDeposited",
+            "DeFiEscrowHashIdHarness.totalClosedPrincipal",
             "DeFiEscrowHashIdHarness.totalPaidOut"
           ],
-          "expression": "totalPaidOut <= totalDeposited",
+          "expression": "totalPaidOut <= totalClosedPrincipal",
           "index_accesses": [],
           "source_index_accesses": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#85"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#92"
         }
       ],
       "candidate_actions": [
@@ -66,10 +66,12 @@
             "msg.sender"
           ],
           "matched_states": [
+            "DeFiEscrowHashIdHarness.totalClosedPrincipal",
             "DeFiEscrowHashIdHarness.totalPaidOut"
           ],
           "effect_ids": [
-            "99e91515b368a05a"
+            "7bcf1ba210f7ed5f",
+            "6b386858384be960"
           ],
           "analysis_status": "candidate_only"
         },
@@ -80,26 +82,12 @@
             "msg.sender"
           ],
           "matched_states": [
+            "DeFiEscrowHashIdHarness.totalClosedPrincipal",
             "DeFiEscrowHashIdHarness.totalPaidOut"
           ],
           "effect_ids": [
-            "ac5db061c2766d11"
-          ],
-          "analysis_status": "candidate_only"
-        },
-        {
-          "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
-          "payable": true,
-          "environment_reads": [
-            "block.timestamp",
-            "msg.sender",
-            "msg.value"
-          ],
-          "matched_states": [
-            "DeFiEscrowHashIdHarness.totalDeposited"
-          ],
-          "effect_ids": [
-            "c9556b8d6c821dc7"
+            "92d0f06bcfaf31e4",
+            "884a5a6504d71b56"
           ],
           "analysis_status": "candidate_only"
         }
@@ -118,8 +106,8 @@
             "calls": [
               {
                 "caller": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
-                "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_36, function:call, arguments:[''] value:REF_28 ",
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78",
+                "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_38, function:call, arguments:[''] value:REF_32 ",
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#85",
                 "external_route": [],
                 "reason": "低层调用的目标状态写入无法由 Slither 静态解析"
               }
@@ -131,8 +119,8 @@
             "calls": [
               {
                 "caller": "DeFiEscrowHashIdHarness.claim(bytes32)",
-                "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_27, function:call, arguments:[''] value:REF_17 ",
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#64",
+                "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_28, function:call, arguments:[''] value:REF_19 ",
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#68",
                 "external_route": [],
                 "reason": "低层调用的目标状态写入无法由 Slither 静态解析"
               }
@@ -144,17 +132,18 @@
         "matching_rule": "仅相同的根合约状态槽接收者路径属于已确认静态路径；状态定义重叠只列可能实例别名，不证明运行时对象相同。"
       },
       "evidence_ids": [
-        "08668ef8431b9583",
-        "311b7a6bd02948fb",
-        "7ea47cb221344507",
-        "99e91515b368a05a",
-        "a217b8aae7f8d040",
-        "ac5db061c2766d11",
-        "c9556b8d6c821dc7"
+        "06d9d0b5c4675522",
+        "57da2f4c81f53b7b",
+        "6b386858384be960",
+        "7bcf1ba210f7ed5f",
+        "884a5a6504d71b56",
+        "903801a07c4e54c5",
+        "92d0f06bcfaf31e4",
+        "fbe281359611c72d"
       ],
       "evidence_summary": {
-        "candidate_links": 3,
-        "links_with_write_site": 3,
+        "candidate_links": 2,
+        "links_with_write_site": 2,
         "alias_unproven_links": 0,
         "unmatched_observations": 0,
         "opaque_call_candidates": 2
@@ -174,25 +163,25 @@
             {
               "function": "DeFiEscrowHashIdHarness.approveRelease(bytes32)",
               "effect_ids": [
-                "311b7a6bd02948fb"
+                "57da2f4c81f53b7b"
               ]
             },
             {
               "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
               "effect_ids": [
-                "7ea47cb221344507"
+                "903801a07c4e54c5"
               ]
             },
             {
               "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
               "effect_ids": [
-                "a217b8aae7f8d040"
+                "fbe281359611c72d"
               ]
             },
             {
               "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
               "effect_ids": [
-                "08668ef8431b9583"
+                "06d9d0b5c4675522"
               ]
             }
           ],
@@ -206,7 +195,7 @@
     }
   ],
   "effect_catalog": {
-    "08668ef8431b9583": {
+    "06d9d0b5c4675522": {
       "state": "DeFiEscrowHashIdHarness.escrows",
       "writer": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
       "expression": "escrows[escrowId] = Escrow({depositor:msg.sender,beneficiary:beneficiary,amount:msg.value,approved:false,claimed:false,cancelled:false})",
@@ -220,7 +209,7 @@
       "source_index_accesses": [
         "escrows[escrowId]"
       ],
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#34-41",
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#35-42",
       "call_path": [
         {
           "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
@@ -249,7 +238,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#30"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#31"
         },
         {
           "kind": "require_or_assert",
@@ -266,7 +255,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#31"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#32"
         }
       ],
       "cfg_guard_alternatives": [
@@ -294,7 +283,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#30"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#31"
               },
               {
                 "kind": "require_or_assert",
@@ -311,7 +300,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#31"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#32"
               }
             ]
           ],
@@ -320,15 +309,15 @@
       ],
       "external_calls_in_reachable_functions": [],
       "expression_call_constraints": [],
-      "id": "08668ef8431b9583"
+      "id": "06d9d0b5c4675522"
     },
-    "311b7a6bd02948fb": {
+    "57da2f4c81f53b7b": {
       "state": "DeFiEscrowHashIdHarness.escrows",
       "writer": "DeFiEscrowHashIdHarness.approveRelease(bytes32)",
       "expression": "e.approved = true",
       "index_accesses": [],
       "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#51",
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#52",
       "call_path": [
         {
           "function": "DeFiEscrowHashIdHarness.approveRelease(bytes32)",
@@ -364,7 +353,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#48"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#49"
         },
         {
           "kind": "require_or_assert",
@@ -394,7 +383,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#49"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#50"
         },
         {
           "kind": "require_or_assert",
@@ -423,7 +412,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#50"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#51"
         }
       ],
       "cfg_guard_alternatives": [
@@ -458,7 +447,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#48"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#49"
               },
               {
                 "kind": "require_or_assert",
@@ -488,7 +477,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#49"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#50"
               },
               {
                 "kind": "require_or_assert",
@@ -517,7 +506,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#50"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#51"
               }
             ]
           ],
@@ -526,15 +515,1092 @@
       ],
       "external_calls_in_reachable_functions": [],
       "expression_call_constraints": [],
-      "id": "311b7a6bd02948fb"
+      "id": "57da2f4c81f53b7b"
     },
-    "7ea47cb221344507": {
+    "6b386858384be960": {
+      "state": "DeFiEscrowHashIdHarness.totalPaidOut",
+      "writer": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+      "expression": "totalPaidOut += e.amount",
+      "index_accesses": [],
+      "source_index_accesses": [],
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#84",
+      "call_path": [
+        {
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "bindings": {},
+          "call_source": null
+        }
+      ],
+      "guards": [
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "expression": "require(bool,string)(msg.sender == e.depositor,NOT_DEPOSITOR)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows",
+            "msg.sender"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "expression": "require(bool,string)(! e.cancelled,ALREADY_CANCELLED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+        }
+      ],
+      "cfg_guard_alternatives": [
+        {
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "paths": [
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(msg.sender == e.depositor,NOT_DEPOSITOR)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows",
+                  "msg.sender"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(! e.cancelled,ALREADY_CANCELLED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "! e.claimed",
+                "branch": "true",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#80"
+              }
+            ],
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(msg.sender == e.depositor,NOT_DEPOSITOR)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows",
+                  "msg.sender"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(! e.cancelled,ALREADY_CANCELLED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "! e.claimed",
+                "branch": "false",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#80"
+              }
+            ]
+          ],
+          "truncated": false
+        }
+      ],
+      "external_calls_in_reachable_functions": [
+        {
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_38, function:call, arguments:[''] value:REF_32 ",
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#85"
+        }
+      ],
+      "expression_call_constraints": [],
+      "id": "6b386858384be960"
+    },
+    "7bcf1ba210f7ed5f": {
+      "state": "DeFiEscrowHashIdHarness.totalClosedPrincipal",
+      "writer": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+      "expression": "totalClosedPrincipal += e.amount",
+      "index_accesses": [],
+      "source_index_accesses": [],
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#81",
+      "call_path": [
+        {
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "bindings": {},
+          "call_source": null
+        }
+      ],
+      "guards": [
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "expression": "require(bool,string)(msg.sender == e.depositor,NOT_DEPOSITOR)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows",
+            "msg.sender"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "expression": "require(bool,string)(! e.cancelled,ALREADY_CANCELLED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+        },
+        {
+          "kind": "control_branch",
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "expression": "! e.claimed",
+          "branch": "true",
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#80"
+        }
+      ],
+      "cfg_guard_alternatives": [
+        {
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "paths": [
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(msg.sender == e.depositor,NOT_DEPOSITOR)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows",
+                  "msg.sender"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(! e.cancelled,ALREADY_CANCELLED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "! e.claimed",
+                "branch": "true",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#80"
+              }
+            ]
+          ],
+          "truncated": false
+        }
+      ],
+      "external_calls_in_reachable_functions": [
+        {
+          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_38, function:call, arguments:[''] value:REF_32 ",
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#85"
+        }
+      ],
+      "expression_call_constraints": [],
+      "id": "7bcf1ba210f7ed5f"
+    },
+    "884a5a6504d71b56": {
+      "state": "DeFiEscrowHashIdHarness.totalPaidOut",
+      "writer": "DeFiEscrowHashIdHarness.claim(bytes32)",
+      "expression": "totalPaidOut += e.amount",
+      "index_accesses": [],
+      "source_index_accesses": [],
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#67",
+      "call_path": [
+        {
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "bindings": {},
+          "call_source": null
+        }
+      ],
+      "guards": [
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "expression": "require(bool,string)(msg.sender == e.beneficiary,NOT_BENEFICIARY)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows",
+            "msg.sender"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "expression": "require(bool,string)(e.approved,NOT_APPROVED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "expression": "require(bool,string)(! e.claimed,ALREADY_CLAIMED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#61"
+        }
+      ],
+      "cfg_guard_alternatives": [
+        {
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "paths": [
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(msg.sender == e.beneficiary,NOT_BENEFICIARY)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows",
+                  "msg.sender"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(e.approved,NOT_APPROVED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(! e.claimed,ALREADY_CLAIMED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#61"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "! e.cancelled",
+                "branch": "true",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#63"
+              }
+            ],
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(msg.sender == e.beneficiary,NOT_BENEFICIARY)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows",
+                  "msg.sender"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(e.approved,NOT_APPROVED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(! e.claimed,ALREADY_CLAIMED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#61"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "! e.cancelled",
+                "branch": "false",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#63"
+              }
+            ]
+          ],
+          "truncated": false
+        }
+      ],
+      "external_calls_in_reachable_functions": [
+        {
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_28, function:call, arguments:[''] value:REF_19 ",
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#68"
+        }
+      ],
+      "expression_call_constraints": [],
+      "id": "884a5a6504d71b56"
+    },
+    "903801a07c4e54c5": {
       "state": "DeFiEscrowHashIdHarness.escrows",
       "writer": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
       "expression": "e.cancelled = true",
       "index_accesses": [],
       "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76",
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#83",
       "call_path": [
         {
           "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
@@ -570,7 +1636,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#72"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76"
         },
         {
           "kind": "require_or_assert",
@@ -600,7 +1666,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#73"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77"
         },
         {
           "kind": "require_or_assert",
@@ -629,7 +1695,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#74"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
         }
       ],
       "cfg_guard_alternatives": [
@@ -664,7 +1730,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#72"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76"
               },
               {
                 "kind": "require_or_assert",
@@ -694,7 +1760,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#73"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77"
               },
               {
                 "kind": "require_or_assert",
@@ -723,7 +1789,155 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#74"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "! e.claimed",
+                "branch": "true",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#80"
+              }
+            ],
+            [
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#76"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(msg.sender == e.depositor,NOT_DEPOSITOR)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows",
+                  "msg.sender"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "require(bool,string)(! e.cancelled,ALREADY_CANCELLED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "expression": "! e.claimed",
+                "branch": "false",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#80"
               }
             ]
           ],
@@ -733,23 +1947,23 @@
       "external_calls_in_reachable_functions": [
         {
           "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
-          "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_36, function:call, arguments:[''] value:REF_28 ",
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+          "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_38, function:call, arguments:[''] value:REF_32 ",
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#85"
         }
       ],
       "expression_call_constraints": [],
-      "id": "7ea47cb221344507"
+      "id": "903801a07c4e54c5"
     },
-    "99e91515b368a05a": {
-      "state": "DeFiEscrowHashIdHarness.totalPaidOut",
-      "writer": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
-      "expression": "totalPaidOut += e.amount",
+    "92d0f06bcfaf31e4": {
+      "state": "DeFiEscrowHashIdHarness.totalClosedPrincipal",
+      "writer": "DeFiEscrowHashIdHarness.claim(bytes32)",
+      "expression": "totalClosedPrincipal += e.amount",
       "index_accesses": [],
       "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#77",
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#64",
       "call_path": [
         {
-          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
           "bindings": {},
           "call_source": null
         }
@@ -757,7 +1971,7 @@
       "guards": [
         {
           "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
           "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
           "branch": null,
           "state_reads": [
@@ -782,12 +1996,12 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#72"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
         },
         {
           "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
-          "expression": "require(bool,string)(msg.sender == e.depositor,NOT_DEPOSITOR)",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "expression": "require(bool,string)(msg.sender == e.beneficiary,NOT_BENEFICIARY)",
           "branch": null,
           "state_reads": [
             "DeFiEscrowHashIdHarness.escrows"
@@ -812,12 +2026,12 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#73"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
         },
         {
           "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
-          "expression": "require(bool,string)(! e.cancelled,ALREADY_CANCELLED)",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "expression": "require(bool,string)(e.approved,NOT_APPROVED)",
           "branch": null,
           "state_reads": [
             "DeFiEscrowHashIdHarness.escrows"
@@ -841,17 +2055,75 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#74"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
+        },
+        {
+          "kind": "require_or_assert",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "expression": "require(bool,string)(! e.claimed,ALREADY_CLAIMED)",
+          "branch": null,
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#61"
+        },
+        {
+          "kind": "control_branch",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "expression": "! e.cancelled",
+          "branch": "true",
+          "state_reads": [
+            "DeFiEscrowHashIdHarness.escrows"
+          ],
+          "state_read_definitions": [
+            {
+              "state": "DeFiEscrowHashIdHarness.escrows",
+              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+            }
+          ],
+          "variables_read": [
+            "e",
+            "escrows"
+          ],
+          "data_dependencies": {
+            "escrows": [
+              "escrows"
+            ]
+          },
+          "predicate_calls": [],
+          "predicate_logic": [],
+          "predicate_returns": [],
+          "external_calls": [],
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#63"
         }
       ],
       "cfg_guard_alternatives": [
         {
-          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
           "paths": [
             [
               {
                 "kind": "require_or_assert",
-                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
                 "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
                 "branch": null,
                 "state_reads": [
@@ -876,12 +2148,12 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#72"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
               },
               {
                 "kind": "require_or_assert",
-                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
-                "expression": "require(bool,string)(msg.sender == e.depositor,NOT_DEPOSITOR)",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(msg.sender == e.beneficiary,NOT_BENEFICIARY)",
                 "branch": null,
                 "state_reads": [
                   "DeFiEscrowHashIdHarness.escrows"
@@ -906,12 +2178,12 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#73"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
               },
               {
                 "kind": "require_or_assert",
-                "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
-                "expression": "require(bool,string)(! e.cancelled,ALREADY_CANCELLED)",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(e.approved,NOT_APPROVED)",
                 "branch": null,
                 "state_reads": [
                   "DeFiEscrowHashIdHarness.escrows"
@@ -935,7 +2207,65 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#74"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
+              },
+              {
+                "kind": "require_or_assert",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "require(bool,string)(! e.claimed,ALREADY_CLAIMED)",
+                "branch": null,
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#61"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "! e.cancelled",
+                "branch": "true",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#63"
               }
             ]
           ],
@@ -944,21 +2274,21 @@
       ],
       "external_calls_in_reachable_functions": [
         {
-          "function": "DeFiEscrowHashIdHarness.cancelEscrow(bytes32)",
-          "call": "TUPLE_1(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_36, function:call, arguments:[''] value:REF_28 ",
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#78"
+          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_28, function:call, arguments:[''] value:REF_19 ",
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#68"
         }
       ],
       "expression_call_constraints": [],
-      "id": "99e91515b368a05a"
+      "id": "92d0f06bcfaf31e4"
     },
-    "a217b8aae7f8d040": {
+    "fbe281359611c72d": {
       "state": "DeFiEscrowHashIdHarness.escrows",
       "writer": "DeFiEscrowHashIdHarness.claim(bytes32)",
       "expression": "e.claimed = true",
       "index_accesses": [],
       "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#62",
+      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#66",
       "call_path": [
         {
           "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
@@ -994,7 +2324,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#57"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
         },
         {
           "kind": "require_or_assert",
@@ -1024,7 +2354,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
         },
         {
           "kind": "require_or_assert",
@@ -1053,7 +2383,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
         },
         {
           "kind": "require_or_assert",
@@ -1082,7 +2412,7 @@
           "predicate_logic": [],
           "predicate_returns": [],
           "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#61"
         }
       ],
       "cfg_guard_alternatives": [
@@ -1117,7 +2447,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#57"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
               },
               {
                 "kind": "require_or_assert",
@@ -1147,7 +2477,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
               },
               {
                 "kind": "require_or_assert",
@@ -1176,7 +2506,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
               },
               {
                 "kind": "require_or_assert",
@@ -1205,160 +2535,38 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#61"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "! e.cancelled",
+                "branch": "true",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#63"
               }
-            ]
-          ],
-          "truncated": false
-        }
-      ],
-      "external_calls_in_reachable_functions": [
-        {
-          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
-          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_27, function:call, arguments:[''] value:REF_17 ",
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#64"
-        }
-      ],
-      "expression_call_constraints": [],
-      "id": "a217b8aae7f8d040"
-    },
-    "ac5db061c2766d11": {
-      "state": "DeFiEscrowHashIdHarness.totalPaidOut",
-      "writer": "DeFiEscrowHashIdHarness.claim(bytes32)",
-      "expression": "totalPaidOut += e.amount",
-      "index_accesses": [],
-      "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#63",
-      "call_path": [
-        {
-          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
-          "bindings": {},
-          "call_source": null
-        }
-      ],
-      "guards": [
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
-          "expression": "require(bool,string)(e.amount > 0,ESCROW_NOT_FOUND)",
-          "branch": null,
-          "state_reads": [
-            "DeFiEscrowHashIdHarness.escrows"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiEscrowHashIdHarness.escrows",
-              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
-            }
-          ],
-          "variables_read": [
-            "e",
-            "escrows"
-          ],
-          "data_dependencies": {
-            "escrows": [
-              "escrows"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#57"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
-          "expression": "require(bool,string)(msg.sender == e.beneficiary,NOT_BENEFICIARY)",
-          "branch": null,
-          "state_reads": [
-            "DeFiEscrowHashIdHarness.escrows"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiEscrowHashIdHarness.escrows",
-              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
-            }
-          ],
-          "variables_read": [
-            "e",
-            "escrows",
-            "msg.sender"
-          ],
-          "data_dependencies": {
-            "escrows": [
-              "escrows"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
-          "expression": "require(bool,string)(e.approved,NOT_APPROVED)",
-          "branch": null,
-          "state_reads": [
-            "DeFiEscrowHashIdHarness.escrows"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiEscrowHashIdHarness.escrows",
-              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
-            }
-          ],
-          "variables_read": [
-            "e",
-            "escrows"
-          ],
-          "data_dependencies": {
-            "escrows": [
-              "escrows"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
-          "expression": "require(bool,string)(! e.claimed,ALREADY_CLAIMED)",
-          "branch": null,
-          "state_reads": [
-            "DeFiEscrowHashIdHarness.escrows"
-          ],
-          "state_read_definitions": [
-            {
-              "state": "DeFiEscrowHashIdHarness.escrows",
-              "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
-            }
-          ],
-          "variables_read": [
-            "e",
-            "escrows"
-          ],
-          "data_dependencies": {
-            "escrows": [
-              "escrows"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
-        }
-      ],
-      "cfg_guard_alternatives": [
-        {
-          "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
-          "paths": [
+            ],
             [
               {
                 "kind": "require_or_assert",
@@ -1387,7 +2595,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#57"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
               },
               {
                 "kind": "require_or_assert",
@@ -1417,7 +2625,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#58"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
               },
               {
                 "kind": "require_or_assert",
@@ -1446,7 +2654,7 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#59"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
               },
               {
                 "kind": "require_or_assert",
@@ -1475,7 +2683,36 @@
                 "predicate_logic": [],
                 "predicate_returns": [],
                 "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#60"
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#61"
+              },
+              {
+                "kind": "control_branch",
+                "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
+                "expression": "! e.cancelled",
+                "branch": "false",
+                "state_reads": [
+                  "DeFiEscrowHashIdHarness.escrows"
+                ],
+                "state_read_definitions": [
+                  {
+                    "state": "DeFiEscrowHashIdHarness.escrows",
+                    "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#20"
+                  }
+                ],
+                "variables_read": [
+                  "e",
+                  "escrows"
+                ],
+                "data_dependencies": {
+                  "escrows": [
+                    "escrows"
+                  ]
+                },
+                "predicate_calls": [],
+                "predicate_logic": [],
+                "predicate_returns": [],
+                "external_calls": [],
+                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#63"
               }
             ]
           ],
@@ -1485,120 +2722,12 @@
       "external_calls_in_reachable_functions": [
         {
           "function": "DeFiEscrowHashIdHarness.claim(bytes32)",
-          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_27, function:call, arguments:[''] value:REF_17 ",
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#64"
+          "call": "TUPLE_0(bool,bytes) = LOW_LEVEL_CALL, dest:TMP_28, function:call, arguments:[''] value:REF_19 ",
+          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#68"
         }
       ],
       "expression_call_constraints": [],
-      "id": "ac5db061c2766d11"
-    },
-    "c9556b8d6c821dc7": {
-      "state": "DeFiEscrowHashIdHarness.totalDeposited",
-      "writer": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
-      "expression": "totalDeposited += msg.value",
-      "index_accesses": [],
-      "source_index_accesses": [],
-      "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#42",
-      "call_path": [
-        {
-          "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
-          "bindings": {},
-          "call_source": null
-        }
-      ],
-      "guards": [
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
-          "expression": "require(bool,string)(beneficiary != address(0) && beneficiary != msg.sender,INVALID_BENEFICIARY)",
-          "branch": null,
-          "state_reads": [],
-          "state_read_definitions": [],
-          "variables_read": [
-            "beneficiary",
-            "msg.sender"
-          ],
-          "data_dependencies": {
-            "beneficiary": [
-              "beneficiary"
-            ]
-          },
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#30"
-        },
-        {
-          "kind": "require_or_assert",
-          "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
-          "expression": "require(bool,string)(msg.value >= 1000000000000000000,MIN_ESCROW_1_ETH)",
-          "branch": null,
-          "state_reads": [],
-          "state_read_definitions": [],
-          "variables_read": [
-            "msg.value"
-          ],
-          "data_dependencies": {},
-          "predicate_calls": [],
-          "predicate_logic": [],
-          "predicate_returns": [],
-          "external_calls": [],
-          "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#31"
-        }
-      ],
-      "cfg_guard_alternatives": [
-        {
-          "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
-          "paths": [
-            [
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
-                "expression": "require(bool,string)(beneficiary != address(0) && beneficiary != msg.sender,INVALID_BENEFICIARY)",
-                "branch": null,
-                "state_reads": [],
-                "state_read_definitions": [],
-                "variables_read": [
-                  "beneficiary",
-                  "msg.sender"
-                ],
-                "data_dependencies": {
-                  "beneficiary": [
-                    "beneficiary"
-                  ]
-                },
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#30"
-              },
-              {
-                "kind": "require_or_assert",
-                "function": "DeFiEscrowHashIdHarness.createEscrow(address,bytes32)",
-                "expression": "require(bool,string)(msg.value >= 1000000000000000000,MIN_ESCROW_1_ETH)",
-                "branch": null,
-                "state_reads": [],
-                "state_read_definitions": [],
-                "variables_read": [
-                  "msg.value"
-                ],
-                "data_dependencies": {},
-                "predicate_calls": [],
-                "predicate_logic": [],
-                "predicate_returns": [],
-                "external_calls": [],
-                "source": "sol/单合约测试/DeFiEscrowHashId/DeFiEscrowHashIdHarness.sol#31"
-              }
-            ]
-          ],
-          "truncated": false
-        }
-      ],
-      "external_calls_in_reachable_functions": [],
-      "expression_call_constraints": [],
-      "id": "c9556b8d6c821dc7"
+      "id": "fbe281359611c72d"
     }
   },
   "global_unknowns": [],

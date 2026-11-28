@@ -23,6 +23,7 @@ contract DeFiAuctionTimeIdHarness {
     mapping(bytes32 => Auction) public auctions;
     mapping(bytes32 => mapping(address => uint256)) public pendingReturns;
     uint256 public totalDeposited;
+    uint256 public totalAuthorizedPayout;
     uint256 public totalPaidOut;
 
     event AuctionCreated(bytes32 indexed auctionId, address indexed seller, uint256 endTime);
@@ -52,6 +53,7 @@ contract DeFiAuctionTimeIdHarness {
 
         if (a.highestBidder != address(0)) {
             pendingReturns[auctionId][a.highestBidder] += a.highestBid;
+            totalAuthorizedPayout += a.highestBid;
         }
         a.highestBidder = msg.sender;
         a.highestBid = msg.value;
@@ -69,6 +71,7 @@ contract DeFiAuctionTimeIdHarness {
         a.settled = true;
         // Bug: mistakenly credits seller AND leaves highestBid withdrawable via pendingReturns for winner
         pendingReturns[auctionId][a.highestBidder] += a.highestBid;
+        totalAuthorizedPayout += a.highestBid;
         totalPaidOut += a.highestBid;
         (bool ok, ) = payable(a.seller).call{value: a.highestBid}("");
         require(ok, "SELLER_PAYOUT_FAILED");
@@ -85,8 +88,8 @@ contract DeFiAuctionTimeIdHarness {
         emit OutbidWithdrawn(auctionId, msg.sender, amount);
     }
 
-    /// @notice Total ETH paid out across bids and settlements must never exceed total ETH deposited.
+    /// @notice Total ETH paid out must never exceed legitimate outbid refunds plus winning seller settlements.
     function echidna_auction_accounting_conserved() public view returns (bool) {
-        return totalPaidOut <= totalDeposited;
+        return totalPaidOut <= totalAuthorizedPayout;
     }
 }
